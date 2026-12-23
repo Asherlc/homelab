@@ -7,6 +7,16 @@ data "authentik_flow" "default_provider_invalidation_flow" {
   slug = "default-provider-invalidation-flow"
 }
 
+resource "authentik_stage_user_login" "login" {
+  for_each = toset([
+    "default-authentication-login",
+    "default-source-authentication-login",
+    "default-source-enrollment-login",
+  ])
+  name             = each.value
+  session_duration = "days=3650"
+}
+
 # Domain-wide forward auth provider (protects all services via Traefik)
 resource "authentik_provider_proxy" "domain_forward_auth" {
   name               = "Forward Auth Provider"
