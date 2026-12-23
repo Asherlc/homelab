@@ -73,6 +73,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=US/Pacific
+      - SONARR__AUTH__METHOD=External
     ports:
       - "8989:8989"
     volumes:
@@ -88,6 +89,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=US/Pacific
+      - RADARR__AUTH__METHOD=External
     ports:
       - "7878:7878"
     volumes:
@@ -175,6 +177,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=US/Pacific
+      - PROWLARR__AUTH__METHOD=External
     ports:
       - "9696:9696"
     volumes:
